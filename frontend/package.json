@@ -1,0 +1,18 @@
+{
+  "name": "dentobee-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node tests/clinic-smoke.cjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.51.1",
+    "vite": "^6.0.0"
+  }
+}
