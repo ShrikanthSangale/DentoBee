@@ -24,7 +24,7 @@ import static com.dentobee.ClinicAccess.*;
 @RestController
 @RequestMapping("/api/v1")
 class AccountController {
-    record GoogleIdentity(String subject, String email, String name, long expiresAt) {}
+    record GoogleIdentity(String subject, String email, String name, long expiresAt) implements java.io.Serializable {}
     private static final SecureRandom RANDOM = new SecureRandom();
     private final JdbcTemplate db;
     private final ClinicAccess access;

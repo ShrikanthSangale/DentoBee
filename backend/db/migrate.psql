@@ -1,0 +1,24 @@
+\set ON_ERROR_STOP on
+SELECT pg_advisory_lock(20261210, 1);
+
+SELECT to_regclass('dentobee_schema_version') IS NULL AS apply_v001 \gset
+\if :apply_v001
+  \ir V001__foundation.sql
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM dentobee_schema_version WHERE version = 2) AS apply_v002 \gset
+\if :apply_v002
+  \ir V002__clinic_operations.sql
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM dentobee_schema_version WHERE version = 3) AS apply_v003 \gset
+\if :apply_v003
+  \ir V003__account_recovery.sql
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM dentobee_schema_version WHERE version = 4) AS apply_v004 \gset
+\if :apply_v004
+  \ir V004__shared_sessions.sql
+\endif
+
+SELECT pg_advisory_unlock(20261210, 1);

@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: dentobee
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DENTOBEE_DB_PASSWORD:?Set DENTOBEE_DB_PASSWORD before starting Docker Compose}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "dentobee"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: postgres:19
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DENTOBEE_DB_PASSWORD:?Set DENTOBEE_DB_PASSWORD before starting Docker Compose}
+    volumes:
+      - ./backend/db:/migrations:ro
+    command: ["psql", "-h", "db", "-U", "postgres", "-d", "dentobee", "-f", "/migrations/migrate.psql"]
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.vercel
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${DENTOBEE_API_PORT:-8080}:8080"
+    environment:
+      DENTOBEE_DB_URL: jdbc:postgresql://db:5432/dentobee
+      DENTOBEE_DB_USER: postgres
+      DENTOBEE_DB_PASSWORD: ${DENTOBEE_DB_PASSWORD:?Set DENTOBEE_DB_PASSWORD before starting Docker Compose}
+
+volumes:
+  postgres-data:

@@ -26,7 +26,8 @@ import static com.dentobee.AccountController.*;
 @RestController
 @RequestMapping("/api/v1/auth")
 class GoogleAccountController {
-    private record GoogleRequest(String state, String nonce, String verifier, String origin, long expiresAt) {}
+    private record GoogleRequest(String state, String nonce, String verifier, String origin, long expiresAt)
+        implements java.io.Serializable {}
     private final JdbcTemplate db;
     private final ClinicAccess access;
     private final PasswordRecovery recovery;

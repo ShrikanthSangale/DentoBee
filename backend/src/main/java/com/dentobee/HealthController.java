@@ -19,7 +19,7 @@ class HealthController {
     @GetMapping("/api/v1/health")
     ResponseEntity<Map<String, String>> health() {
         try {
-            database.queryForObject("select 1 from dentobee_schema_version where version = 1", Integer.class);
+            database.queryForObject("select 1 from dentobee_schema_version where version = 4", Integer.class);
             return ResponseEntity.ok(Map.of("status", "up"));
         } catch (DataAccessException exception) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("status", "down"));

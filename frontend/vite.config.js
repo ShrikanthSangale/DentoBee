@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   server: {
     proxy: {
-      '/api': 'http://localhost:8080',
+      '/api': 'http://127.0.0.1:' + (process.env.DENTOBEE_API_PORT || '8080'),
     },
   },
 });
